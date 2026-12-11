@@ -1,1 +1,94 @@
-# 219044_fluxo_automatizado
+# 219044 — Fluxo automatizado de classificação de fibrilação atrial
+
+Projeto colaborativo da disciplina 219044 para comparar modelos de classificação de registros Holter agregados por estatísticas de intervalos RR. O objetivo é distinguir **NAF** (ausência de fibrilação atrial) de **PAF** (fibrilação atrial paroxística).
+
+## Integrantes
+
+- Grupo 02 — preencher com os nomes dos integrantes antes da entrega.
+
+Não inclua CPF, e-mail pessoal, telefone ou outros dados pessoais no repositório.
+
+## Estrutura do repositório
+
+```text
+219044_projeto_colaborativo_02/
+├── README.md
+├── requirements.txt
+├── read_data.py
+├── run_models.py
+├── analyze_results.py
+├── prepare_rr_dataset.py
+├── generate_report.py
+├── data/
+│   ├── raw/          # dados originais locais; não versionar
+│   └── processed/    # dados derivados opcionais
+├── notebooks/        # exploração e experimentos
+├── src/              # módulos reutilizáveis
+├── results/
+│   ├── figures/      # gráficos gerados
+│   └── tables/       # tabelas geradas
+├── reports/          # relatório Markdown e análises estatísticas
+└── tests/            # testes automatizados
+```
+
+Os três scripts obrigatórios ficam na raiz e mantêm as finalidades solicitadas: carregar/validar dados, executar os modelos e analisar os resultados.
+
+## Dataset
+
+O dataset utilizado é o [10,000 RR Interval Data (9500 NAF & 500 PAF)](https://figshare.com/articles/dataset/RR_Interval_Data_9500NAF_500PAF_/28000112), disponível também pelo DOI [10.6084/m9.figshare.28000112.v2](https://doi.org/10.6084/m9.figshare.28000112.v2).
+
+Por conter dados derivados de registros clínicos, os arquivos brutos e tabelas locais estão no `.gitignore` e **não devem ser enviados ao GitHub**. Para reproduzir a preparação, coloque o ZIP em `data/raw/rri_data.zip` ou informe outro caminho com `--zip`.
+
+## Instalação
+
+Recomenda-se Python 3.10 ou superior:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate       # Linux/macOS
+# .venv\\Scripts\\activate    # Windows
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+## Execução principal
+
+A sequência solicitada pelo professor é:
+
+```bash
+python read_data.py
+python run_models.py
+python analyze_results.py
+```
+
+Se `data/data.csv` ainda não existir, `read_data.py` pode gerá-lo a partir de um ZIP local:
+
+```bash
+python read_data.py --zip data/raw/rri_data.zip
+```
+
+Opções completas podem ser consultadas com `--help`:
+
+```bash
+python read_data.py --help
+python run_models.py --help
+python analyze_results.py --help
+```
+
+O `run_models.py` executa Regressão Logística, KNN, SVC e Random Forest com holdout estratificado de 20% e validação cruzada estratificada de cinco folds em cinco repetições. O resultado detalhado é salvo em `results/model_results.json`.
+
+O `analyze_results.py` gera o relatório em `reports/model_performance_report.md`, gráficos em `reports/figures/` e tabelas estatísticas em `reports/`.
+
+## Testes
+
+Execute:
+
+```bash
+pytest -q
+```
+
+Os testes verificam a leitura/validação do CSV e o cálculo das métricas principais.
+
+## Reprodutibilidade e limitações
+
+A unidade analítica é a gravação Holter, e não cada batimento, reduzindo o risco de vazamento entre treino e teste. Ainda assim, o dataset é desbalanceado, possui dependência temporal e pode conter ruído. Os resultados são experimentais e não constituem diagnóstico médico.

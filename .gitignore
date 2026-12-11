@@ -2,6 +2,10 @@
 data/data.csv
 data/selected/
 data/ucs_data.csv
+data/raw/*
+!data/raw/README.md
+data/processed/*
+!data/processed/README.md
 
 # Artefatos Python temporários
 __pycache__/
