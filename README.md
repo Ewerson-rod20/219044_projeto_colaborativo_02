@@ -37,7 +37,16 @@ Os três scripts obrigatórios ficam na raiz e mantêm as finalidades solicitada
 
 O dataset utilizado é o [10,000 RR Interval Data (9500 NAF & 500 PAF)](https://figshare.com/articles/dataset/RR_Interval_Data_9500NAF_500PAF_/28000112), disponível também pelo DOI [10.6084/m9.figshare.28000112.v2](https://doi.org/10.6084/m9.figshare.28000112.v2).
 
-Por conter dados derivados de registros clínicos, os arquivos brutos e tabelas locais estão no `.gitignore` e **não devem ser enviados ao GitHub**. Para reproduzir a preparação, coloque o ZIP em `data/raw/rri_data.zip` ou informe outro caminho com `--zip`.
+O arquivo bruto `data/raw/rri_data.zip` está armazenado no GitHub usando **Git LFS**, pois tem aproximadamente 833 MB. O GitHub não mostra o conteúdo do ZIP no navegador, mas exibe a indicação `Stored with Git LFS`. Para clonar o arquivo completo, instale o Git LFS e execute:
+
+```bash
+git lfs install
+git clone https://github.com/Ewerson-rod20/219044_projeto_colaborativo_02.git
+cd 219044_projeto_colaborativo_02
+git lfs pull
+```
+
+O arquivo contém dados derivados de registros clínicos e deve ser usado apenas para a reprodução acadêmica deste projeto. A tabela processada `data/data.csv` continua fora do Git e é gerada localmente pelo script. Para reproduzir a preparação sem clonar o repositório, coloque o ZIP em `data/raw/rri_data.zip` ou informe outro caminho com `--zip`.
 
 ## Instalação
 
