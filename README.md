@@ -88,6 +88,19 @@ O `run_models.py` executa Regressão Logística, KNN, SVC e Random Forest com ho
 
 O `analyze_results.py` gera o relatório em `reports/model_performance_report.md`, gráficos em `reports/figures/` e tabelas estatísticas em `reports/`.
 
+## T16 — modelo fundacional tabular
+
+A etapa T16 foi executada com o **TabICLv2**, um modelo fundacional tabular aberto e compatível com scikit-learn. O TabPFN foi testado, mas o download local do checkpoint exigiu aceite de licença e retornou erro 403 no fluxo da Prior Labs. O TabICLv2 foi adotado como alternativa prevista no plano, sem alterar os dados ou o protocolo de validação.
+
+Instale a dependência opcional e execute o mesmo holdout estratificado de 20%, cinco sementes e `StratifiedKFold` de cinco folds usados nos baselines:
+
+```bash
+pip install -r requirements-t16.txt
+python run_tabicl.py --data data/data.csv --output results/tabicl_results.json --device cpu
+```
+
+O relatório da etapa está em [`reports/t16_tabicl.md`](reports/t16_tabicl.md), e os resultados detalhados estão em `results/tabicl_results.json`.
+
 ## Testes
 
 Execute:

@@ -1,0 +1,3 @@
+# Dependência opcional para a etapa T16.
+# TabICLv2 é um modelo fundacional tabular aberto e compatível com scikit-learn.
+tabicl
