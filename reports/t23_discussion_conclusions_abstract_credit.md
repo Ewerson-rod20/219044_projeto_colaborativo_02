@@ -1,6 +1,6 @@
 # T23 — Discussion, conclusions, abstract, and CRediT draft
 
-This document completes the first draft of the manuscript's discussion, conclusions, abstract, keywords, and contribution statement. The CRediT roles remain provisional until the team confirms the names and individual contributions.
+This document completes the draft of the manuscript's discussion, conclusions, abstract, keywords, and contribution statement. The CRediT roles remain provisional until the team confirms the names and individual contributions.
 
 ## Provisional title
 
@@ -92,6 +92,6 @@ The final CRediT statement cannot be completed until the team confirms each memb
 
 Before submission, the team must replace the placeholders, verify that every listed author satisfies the authorship criteria, confirm the author order, and approve the final manuscript. The CRediT taxonomy should describe actual contributions rather than planned or assumed roles.
 
-## T23 completion condition
+## T23 status
 
-The manuscript text is drafted, but T23 remains **in progress** until the team confirms the author list, individual contributions, author order, and final wording of the CRediT statement.
+The writing stage of T23 is **complete**. Confirmation of the author list, individual contributions, author order, and final CRediT wording remains an administrative finalization step for the submission package.

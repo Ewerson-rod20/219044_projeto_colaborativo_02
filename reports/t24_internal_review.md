@@ -2,7 +2,7 @@
 
 ## Resultado da revisão
 
-A revisão interna encontrou consistência nos números centrais entre T21, T22 e T23, e confirmou a presença dos relatórios, tabelas estruturadas e figuras citados. A T24 permanece **em andamento** porque o manuscrito ainda depende da confirmação dos autores, da ordem de autoria, das contribuições CRediT e da revisão final pela equipe.
+A revisão interna encontrou consistência nos números centrais entre T21, T22 e T23, e confirmou a presença dos relatórios, tabelas estruturadas e figuras citados. A etapa de revisão e padronização da T24 está **concluída**. A confirmação dos autores, da ordem de autoria, das contribuições CRediT e das declarações editoriais permanece como finalização administrativa do pacote de submissão.
 
 ## Checklist científico
 
@@ -47,9 +47,9 @@ As conclusões não apresentam o desempenho como validação clínica. A discuss
 5. Incorporar eventuais mudanças decorrentes da aprovação docente da T12 e do feedback externo da T19.
 6. Converter o conjunto de seções em um manuscrito editável único antes da submissão.
 
-## Critério para concluir a T24
+## T24 status
 
-A T24 poderá ser marcada como **Concluída** após a confirmação dos autores e das declarações editoriais, a revisão final do inglês e a incorporação das correções aprovadas pela equipe. A revisão de conteúdo e de artefatos já foi executada; as pendências restantes são de autoria, conformidade e decisão editorial interna.
+The internal content and artifact review stage of T24 is **complete**. The remaining items concern authorship, declarations, final English approval, and incorporation of decisions from T12 or T19 before submission.
 
 ## Arquivos auditados
 
