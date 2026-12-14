@@ -1,0 +1,21 @@
+model_key,model,rank,feature,importance_mean,importance_std,positive_fraction
+linear,Regressão Logística,1,rr_mean_ms,0.44545894736842107,0.02472825478046389,1.0
+linear,Regressão Logística,2,rr_std_ms,0.3089736842105263,0.020702627732098428,1.0
+linear,Regressão Logística,3,rr_median_ms,0.15212842105263163,0.006223185804011226,1.0
+linear,Regressão Logística,4,rr_q25_ms,0.14679473684210537,0.007677618838216081,1.0
+linear,Regressão Logística,5,rr_q75_ms,0.1226052631578948,0.009693840320853511,1.0
+linear,Regressão Logística,6,rr_max_ms,0.05286421052631585,0.0026011834084995957,1.0
+linear,Regressão Logística,7,rr_min_ms,0.0052968421052632,0.004670818526379609,0.8
+linear,Regressão Logística,8,valid_fraction,0.002469473684210577,0.0023071651610434203,0.8
+linear,Regressão Logística,9,noise_fraction,0.002469473684210577,0.0023071651610434203,0.8
+linear,Regressão Logística,10,n_intervals,0.0006873684210526143,0.0005146146663744077,1.0
+random_forest,Random Forest,1,rr_max_ms,0.09917894736842095,0.01181380785751076,1.0
+random_forest,Random Forest,2,rr_std_ms,0.0957289473684209,0.010372987906883098,1.0
+random_forest,Random Forest,3,rr_mean_ms,0.05296578947368409,0.0036201531739375415,1.0
+random_forest,Random Forest,4,n_intervals,0.035667894736841975,0.007305961166031252,1.0
+random_forest,Random Forest,5,rr_q25_ms,0.031045263157894642,0.004010509220850403,1.0
+random_forest,Random Forest,6,rr_q75_ms,0.02973526315789461,0.003985750936312481,1.0
+random_forest,Random Forest,7,rr_median_ms,0.014509473684210406,0.005822460332310509,1.0
+random_forest,Random Forest,8,rr_min_ms,0.013124736842105111,0.006397675196697442,1.0
+random_forest,Random Forest,9,noise_fraction,0.007347894736841942,0.0023231092451920653,1.0
+random_forest,Random Forest,10,valid_fraction,0.006391578947368326,0.0028643805439007484,1.0

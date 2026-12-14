@@ -1,0 +1,173 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-14T19:16:39.607718+00:00",
+    "script": "run_t18_interpretability.py",
+    "data_path": "data/data.csv",
+    "seed": 101,
+    "holdout_test_size": 0.2,
+    "unit": "Holter recording",
+    "importance_method": "permutation_importance",
+    "scoring": "roc_auc",
+    "permutation_repeats": 5,
+    "models": [
+      "linear",
+      "random_forest"
+    ],
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+    "numpy": "2.5.5",
+    "scikit_learn": "1.7.2",
+    "tabicl": "not used in T18 permutation analysis; evaluated in T16/T17",
+    "interpretation": "Permutation importance is descriptive and was not used to select a model, feature, or threshold. TabICLv2 was excluded from this CPU-bound sensitivity run because its repeated prediction cost made the initial three-model experiment impractical."
+  },
+  "results": {
+    "linear": {
+      "model": "Regressão Logística",
+      "seed": 101,
+      "n_repeats": 5,
+      "baseline_metrics": {
+        "roc_auc": 0.9633052631578948,
+        "average_precision": 0.7020090582138847,
+        "balanced_accuracy": 0.8989473684210527,
+        "f1": 0.489010989010989
+      },
+      "permutation_importance_roc_auc": [
+        {
+          "feature": "rr_mean_ms",
+          "importance_mean": 0.44545894736842107,
+          "importance_std": 0.02472825478046389,
+          "positive_fraction": 1.0
+        },
+        {
+          "feature": "rr_std_ms",
+          "importance_mean": 0.3089736842105263,
+          "importance_std": 0.020702627732098428,
+          "positive_fraction": 1.0
+        },
+        {
+          "feature": "rr_median_ms",
+          "importance_mean": 0.15212842105263163,
+          "importance_std": 0.006223185804011226,
+          "positive_fraction": 1.0
+        },
+        {
+          "feature": "rr_q25_ms",
+          "importance_mean": 0.14679473684210537,
+          "importance_std": 0.007677618838216081,
+          "positive_fraction": 1.0
+        },
+        {
+          "feature": "rr_q75_ms",
+          "importance_mean": 0.1226052631578948,
+          "importance_std": 0.009693840320853511,
+          "positive_fraction": 1.0
+        },
+        {
+          "feature": "rr_max_ms",
+          "importance_mean": 0.05286421052631585,
+          "importance_std": 0.0026011834084995957,
+          "positive_fraction": 1.0
+        },
+        {
+          "feature": "rr_min_ms",
+          "importance_mean": 0.0052968421052632,
+          "importance_std": 0.004670818526379609,
+          "positive_fraction": 0.8
+        },
+        {
+          "feature": "valid_fraction",
+          "importance_mean": 0.002469473684210577,
+          "importance_std": 0.0023071651610434203,
+          "positive_fraction": 0.8
+        },
+        {
+          "feature": "noise_fraction",
+          "importance_mean": 0.002469473684210577,
+          "importance_std": 0.0023071651610434203,
+          "positive_fraction": 0.8
+        },
+        {
+          "feature": "n_intervals",
+          "importance_mean": 0.0006873684210526143,
+          "importance_std": 0.0005146146663744077,
+          "positive_fraction": 1.0
+        }
+      ],
+      "noise_fraction_rank": 9
+    },
+    "random_forest": {
+      "model": "Random Forest",
+      "seed": 101,
+      "n_repeats": 5,
+      "baseline_metrics": {
+        "roc_auc": 0.9587657894736841,
+        "average_precision": 0.7125518079075857,
+        "balanced_accuracy": 0.6986842105263158,
+        "f1": 0.5517241379310345
+      },
+      "permutation_importance_roc_auc": [
+        {
+          "feature": "rr_max_ms",
+          "importance_mean": 0.09917894736842095,
+          "importance_std": 0.01181380785751076,
+          "positive_fraction": 1.0
+        },
+        {
+          "feature": "rr_std_ms",
+          "importance_mean": 0.0957289473684209,
+          "importance_std": 0.010372987906883098,
+          "positive_fraction": 1.0
+        },
+        {
+          "feature": "rr_mean_ms",
+          "importance_mean": 0.05296578947368409,
+          "importance_std": 0.0036201531739375415,
+          "positive_fraction": 1.0
+        },
+        {
+          "feature": "n_intervals",
+          "importance_mean": 0.035667894736841975,
+          "importance_std": 0.007305961166031252,
+          "positive_fraction": 1.0
+        },
+        {
+          "feature": "rr_q25_ms",
+          "importance_mean": 0.031045263157894642,
+          "importance_std": 0.004010509220850403,
+          "positive_fraction": 1.0
+        },
+        {
+          "feature": "rr_q75_ms",
+          "importance_mean": 0.02973526315789461,
+          "importance_std": 0.003985750936312481,
+          "positive_fraction": 1.0
+        },
+        {
+          "feature": "rr_median_ms",
+          "importance_mean": 0.014509473684210406,
+          "importance_std": 0.005822460332310509,
+          "positive_fraction": 1.0
+        },
+        {
+          "feature": "rr_min_ms",
+          "importance_mean": 0.013124736842105111,
+          "importance_std": 0.006397675196697442,
+          "positive_fraction": 1.0
+        },
+        {
+          "feature": "noise_fraction",
+          "importance_mean": 0.007347894736841942,
+          "importance_std": 0.0023231092451920653,
+          "positive_fraction": 1.0
+        },
+        {
+          "feature": "valid_fraction",
+          "importance_mean": 0.006391578947368326,
+          "importance_std": 0.0028643805439007484,
+          "positive_fraction": 1.0
+        }
+      ],
+      "noise_fraction_rank": 9
+    }
+  }
+}
