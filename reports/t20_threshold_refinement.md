@@ -1,61 +1,57 @@
-# T20 — refinamento interno de limiar e decisão
+# T20 — refinamento de limiar com prioridade à detecção
 
-## Estado da tarefa
+## Decisão adotada
 
-Foi executado um refinamento interno antes do feedback do especialista da T19. O experimento testa limiares de decisão sem vazamento de informação. Ele não substitui o refinamento final que poderá ser solicitado pelo especialista.
+A equipe adotou a prioridade à detecção de PAF com a razão de custos:
 
-## Método
+\[
+C_{FN}:C_{FP}=5:1
+\]
 
-Foram avaliados os quatro baselines do protocolo original: Regressão Logística, KNN, SVC e Random Forest. A análise repetiu as cinco sementes `101, 202, 303, 404, 505`, com holdout estratificado de 20% em cada semente.
+Um falso negativo, em que uma gravação PAF é classificada como NAF, recebe peso cinco. Um falso positivo recebe peso um. Essa é uma política operacional do projeto para priorizar a triagem de possíveis casos PAF. Ela não é uma recomendação clínica.
 
-Para cada semente e modelo, o limiar foi selecionado em uma grade de 0,05 a 0,95. A seleção usou apenas previsões out-of-fold produzidas no conjunto de treino por `StratifiedKFold` com cinco folds. O modelo final foi então ajustado em todo o conjunto de treino e avaliado uma única vez no holdout intocado.
+## Método sem vazamento
 
-Foram comparadas três políticas:
+Foram avaliados Regressão Logística, KNN, SVC e Random Forest nas cinco sementes `101, 202, 303, 404, 505`. Cada semente usou holdout estratificado de 20%.
 
-- `fixed_0.50`: limiar padrão usado nos resultados anteriores;
-- `train_oof_max_f1`: limiar que maximiza F1 nas previsões out-of-fold do treino;
-- `train_oof_max_balanced_accuracy`: limiar que maximiza balanced accuracy nas previsões out-of-fold do treino.
+Para cada modelo, os scores out-of-fold foram produzidos somente no conjunto de treino usando `StratifiedKFold` com cinco folds. O limiar foi escolhido na grade de 0,05 a 0,95 para minimizar:
 
-ROC-AUC e average precision não mudam com o limiar. As métricas afetadas pela decisão são balanced accuracy, F1, precisão e recall de PAF.
+\[
+C=5\times FN+1\times FP
+\]
 
-## Resultado médio nos cinco holdouts
+A função de custo foi calculada no treino out-of-fold. Depois, o modelo foi ajustado no treino completo e o limiar escolhido foi aplicado uma única vez ao holdout intocado.
 
-| Modelo | Política | Limiar médio | Balanced accuracy | F1 | Precisão | Recall PAF |
-|---|---|---:|---:|---:|---:|---:|
-| Regressão Logística | Fixo 0,50 | 0,500 | 0,899 | 0,475 | 0,323 | 0,898 |
-| Regressão Logística | OOF máximo F1 | 0,902 | 0,811 | 0,672 | 0,714 | 0,636 |
-| Regressão Logística | OOF máxima balanced accuracy | 0,532 | 0,899 | 0,497 | 0,346 | 0,888 |
-| KNN | Fixo 0,50 | 0,500 | 0,716 | 0,580 | 0,870 | 0,436 |
-| KNN | OOF máximo F1 | 0,288 | 0,767 | 0,608 | 0,684 | 0,548 |
-| KNN | OOF máxima balanced accuracy | 0,084 | 0,839 | 0,418 | 0,290 | 0,786 |
-| SVC | Fixo 0,50 | 0,500 | 0,798 | 0,690 | 0,808 | 0,604 |
-| SVC | OOF máximo F1 | 0,342 | 0,843 | 0,710 | 0,723 | 0,700 |
-| SVC | OOF máxima balanced accuracy | 0,062 | 0,902 | 0,504 | 0,352 | 0,892 |
-| Random Forest | Fixo 0,50 | 0,500 | 0,703 | 0,558 | 0,880 | 0,410 |
-| Random Forest | OOF máximo F1 | 0,278 | 0,789 | 0,631 | 0,676 | 0,594 |
-| Random Forest | OOF máxima balanced accuracy | 0,052 | 0,888 | 0,419 | 0,273 | 0,904 |
+## Resultado médio no holdout
 
-## Interpretação operacional
+| Modelo | Limiar médio 5:1 | Balanced accuracy | F1 | Precisão | Recall PAF |
+|---|---:|---:|---:|---:|---:|
+| Regressão Logística | 0,758 | 0,881 | 0,641 | 0,538 | 0,798 |
+| KNN | 0,186 | 0,819 | 0,585 | 0,520 | 0,670 |
+| SVC | 0,174 | 0,882 | 0,666 | 0,574 | 0,796 |
+| Random Forest | 0,168 | 0,833 | 0,600 | 0,525 | 0,700 |
 
-A escolha do limiar muda a finalidade do classificador sem mudar sua capacidade de ordenar os casos. Para o SVC, o limiar selecionado por F1 aumentou o F1 médio de 0,690 para 0,710, o recall de PAF de 0,604 para 0,700 e manteve a precisão média em 0,723.
+A política reduz o limiar médio dos modelos não lineares e aumenta a cobertura da classe PAF em relação ao limiar padrão de 0,50. No SVC, por exemplo, o recall médio passa de 0,604 no limiar padrão para 0,796 sob a política 5:1. A precisão média passa de 0,808 para 0,574.
 
-Os limiares que maximizam balanced accuracy ficaram muito baixos no KNN, SVC e Random Forest. Eles aumentaram o recall, mas reduziram F1 e precisão. Esse comportamento mostra o custo de priorizar a detecção da classe PAF em uma base com 5% de positivos.
+A escolha 5:1 produz um compromisso diferente da política que maximiza F1. O limiar de máximo F1 do SVC foi aproximadamente 0,342 e gerou recall médio de 0,700 e F1 médio de 0,710. A política 5:1 usa aproximadamente 0,174, eleva o recall para 0,796 e reduz o F1 para 0,666.
 
-A Regressão Logística já apresentou recall alto no limiar 0,5. A política de máximo F1 elevou o F1 e a precisão, mas reduziu o recall. A escolha entre esses pontos deve ser orientada pelo objetivo clínico ou operacional definido com o especialista.
+## Interpretação
 
-O SVC com limiar selecionado por F1 é um candidato interno para a próxima comparação, mas não foi declarado modelo final. A decisão final depende da função de custo do projeto e do feedback da T19.
+O modelo passa a atuar como uma ferramenta de priorização sensível. Mais gravações são encaminhadas para revisão porque a perda associada a deixar passar um caso PAF foi definida como maior que o custo de uma revisão adicional.
+
+ROC-AUC e average precision não mudam com o limiar. Elas medem a ordenação dos scores. Balanced accuracy, F1, precisão e recall mudam porque dependem da decisão binária.
+
+A política 5:1 deve ser preservada como análise de cenário. O valor não representa um custo monetário ou clínico medido. Caso o especialista ou o professor forneça uma função de custo diferente, o mesmo executor pode recalcular os limiares sem usar o holdout para seleção.
 
 ## Arquivos
 
 - `run_t20_threshold_refinement.py`: executor reproduzível;
-- `results/t20_threshold_refinement.json`: resultados estruturados e metadados;
-- `results/t20_threshold_metrics.csv`: tabela longa por semente, modelo e política;
-- `results/t20_threshold_comparison.png`: figura de recall e F1 no holdout.
+- `results/t20_threshold_refinement.json`: resultados estruturados, metadados e seleção out-of-fold;
+- `results/t20_threshold_metrics.csv`: resultados por semente, modelo e política;
+- `results/t20_threshold_comparison.png`: comparação visual de recall e F1.
 
 ![Efeito dos limiares](../results/t20_threshold_comparison.png)
 
-## Limitações e próximo passo
+## Relação com T19
 
-Este é um refinamento interno. Ainda não há feedback do especialista internacional sobre o custo relativo de falsos negativos e falsos positivos. Por isso, não foi fixado um limiar definitivo nem alterado o modelo oficial das T17/T18.
-
-Depois do feedback da T19, a equipe deve escolher a política de limiar com base em uma prioridade explícita: maximizar recall de PAF, maximizar F1 ou equilibrar recall e especificidade. A política escolhida deve ser registrada antes da avaliação final e aplicada sem recalibrar o holdout.
+A T19 continua aguardando o envio e o feedback do especialista. A decisão 5:1 foi adotada explicitamente pela equipe para permitir este refinamento interno. O feedback externo poderá confirmar essa prioridade ou propor outra razão de custos.

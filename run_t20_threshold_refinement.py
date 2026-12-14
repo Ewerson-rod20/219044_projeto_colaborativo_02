@@ -39,6 +39,17 @@ def choose_threshold(y:np.ndarray,scores:np.ndarray,metric:str)->dict[str,float]
     candidates=[threshold_metrics(y,scores,float(t)) for t in THRESHOLDS]
     return max(candidates,key=lambda row:(row[metric],row["recall"],-abs(row["threshold"]-0.5)))
 
+def choose_cost_threshold(y:np.ndarray,scores:np.ndarray,fn_cost:float=5.0,fp_cost:float=1.0)->dict[str,float]:
+    candidates=[]
+    for t in THRESHOLDS:
+        metrics=threshold_metrics(y,scores,float(t))
+        pred=(scores>=float(t)).astype(int)
+        fn=int(np.sum((y==1)&(pred==0)))
+        fp=int(np.sum((y==0)&(pred==1)))
+        metrics.update({"false_negatives":fn,"false_positives":fp,"weighted_cost":float(fn_cost*fn+fp_cost*fp)})
+        candidates.append(metrics)
+    return min(candidates,key=lambda row:(row["weighted_cost"],-row["recall"],abs(row["threshold"]-0.5)))
+
 def run(data_path:str,output:str,csv_path:str,figure:str)->dict[str,Any]:
     rows=[]; summary=[]
     for seed in SEEDS:
@@ -47,21 +58,22 @@ def run(data_path:str,output:str,csv_path:str,figure:str)->dict[str,Any]:
         splitter=StratifiedKFold(n_splits=5,shuffle=True,random_state=seed)
         for name,template in factories(seed).items():
             oof=cross_val_predict(clone(template),Xtr,ytr,cv=splitter,method="predict_proba",n_jobs=1)[:,1]
-            selected={"f1":choose_threshold(ytr,oof,"f1"),"balanced_accuracy":choose_threshold(ytr,oof,"balanced_accuracy")}
+            selected={"f1":choose_threshold(ytr,oof,"f1"),"balanced_accuracy":choose_threshold(ytr,oof,"balanced_accuracy"),"cost_5_to_1":choose_cost_threshold(ytr,oof,5.0,1.0)}
             final=clone(template).fit(Xtr,ytr); scores=final.predict_proba(Xte)[:,1]
             base={"seed":seed,"model_key":name,"model":LABELS[name],"threshold_policy":"fixed_0.50","threshold":0.5,**threshold_metrics(yte,scores,0.5),"roc_auc":float(roc_auc_score(yte,scores)),"average_precision":float(average_precision_score(yte,scores))}
             rows.append(base)
             for policy,choice in selected.items():
-                evaluated={"seed":seed,"model_key":name,"model":LABELS[name],"threshold_policy":f"train_oof_max_{policy}","threshold":choice["threshold"],**threshold_metrics(yte,scores,choice["threshold"]),"roc_auc":float(roc_auc_score(yte,scores)),"average_precision":float(average_precision_score(yte,scores)),"train_oof_selection":choice}
+                policy_name = "train_oof_min_cost_5_to_1" if policy == "cost_5_to_1" else f"train_oof_max_{policy}"
+                evaluated={"seed":seed,"model_key":name,"model":LABELS[name],"threshold_policy":policy_name,"threshold":choice["threshold"],**threshold_metrics(yte,scores,choice["threshold"]),"roc_auc":float(roc_auc_score(yte,scores)),"average_precision":float(average_precision_score(yte,scores)),"train_oof_selection":choice}
                 rows.append(evaluated)
             summary.append({"seed":seed,"model_key":name,"model":LABELS[name],"train_oof_selected_thresholds":selected})
-    out={"metadata":{"generated_at_utc":datetime.now(timezone.utc).isoformat(),"script":"run_t20_threshold_refinement.py","data_path":data_path,"seeds":SEEDS,"holdout_test_size":0.20,"cv_for_threshold_selection":"StratifiedKFold(n_splits=5, shuffle=True, random_state=seed) on training set only","threshold_grid":[float(x) for x in THRESHOLDS],"models":list(LABELS),"interpretation":"Thresholds were selected from training out-of-fold scores and evaluated on untouched holdouts. This is an internal refinement before external specialist feedback."},"rows":rows,"selection_summary":summary}
+    out={"metadata":{"generated_at_utc":datetime.now(timezone.utc).isoformat(),"script":"run_t20_threshold_refinement.py","data_path":data_path,"seeds":SEEDS,"holdout_test_size":0.20,"cv_for_threshold_selection":"StratifiedKFold(n_splits=5, shuffle=True, random_state=seed) on training set only","threshold_grid":[float(x) for x in THRESHOLDS],"models":list(LABELS),"cost_policy":{"false_negative_cost":5.0,"false_positive_cost":1.0,"objective":"minimize 5*FN + 1*FP on training out-of-fold predictions"},"interpretation":"Thresholds were selected from training out-of-fold scores and evaluated on untouched holdouts. This is an internal refinement before external specialist feedback."},"rows":rows,"selection_summary":summary}
     Path(output).write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     with Path(csv_path).open("w",newline="",encoding="utf-8") as f:
         w=csv.DictWriter(f,fieldnames=["seed","model_key","model","threshold_policy","threshold","balanced_accuracy","f1","precision","recall","roc_auc","average_precision"]); w.writeheader()
         for r in rows: w.writerow({k:r.get(k) for k in w.fieldnames})
     # Aggregate holdout recall and F1 by model/policy.
-    policies=["fixed_0.50","train_oof_max_f1","train_oof_max_balanced_accuracy"]
+    policies=["fixed_0.50","train_oof_max_f1","train_oof_max_balanced_accuracy","train_oof_min_cost_5_to_1"]
     fig,axes=plt.subplots(1,2,figsize=(14,5),constrained_layout=True)
     x=np.arange(len(LABELS)); width=0.25
     for j,metric in enumerate(["recall","f1"]):
