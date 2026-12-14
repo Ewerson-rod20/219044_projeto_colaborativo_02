@@ -101,6 +101,16 @@ python run_tabicl.py --data data/data.csv --output results/tabicl_results.json -
 
 O relatório da etapa está em [`reports/t16_tabicl.md`](reports/t16_tabicl.md), e os resultados detalhados estão em `results/tabicl_results.json`.
 
+## T17 — comparação estatística e custo computacional
+
+A T17 compara os quatro baselines com o TabICLv2. A unidade inferencial é a média dos cinco folds dentro de cada repetição, totalizando cinco pares por métrica. O analisador aplica Wilcoxon pareado bilateral e correção de Holm para as 28 comparações entre modelos e métricas.
+
+```bash
+python run_t17_analysis.py --baselines results/model_results.json --tabicl results/tabicl_results.json --output-dir results
+```
+
+O relatório está em [`reports/t17_comparative_analysis.md`](reports/t17_comparative_analysis.md). Os testes completos estão em `results/t17_paired_tests.csv` e `results/t17_statistical_results.json`. A figura comparativa está em `results/t17_cv_comparison.png`.
+
 ## Testes
 
 Execute:

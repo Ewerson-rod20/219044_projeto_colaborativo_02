@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-14",
+  "hardware": {
+    "device": "CPU",
+    "nvidia_gpu_available": false
+  },
+  "software": {
+    "python": "3.12.3",
+    "tabicl": "2.2.1",
+    "torch": "2.15.0",
+    "scikit_learn": "1.7.2",
+    "scipy": "1.18.1"
+  },
+  "runs": {
+    "tabicl_v2": {
+      "evaluations": 30,
+      "wall_time_seconds": 6881,
+      "wall_time_note": "Tempo observado no terminal entre o início e o fim da execução completa da T16.",
+      "memory_peak_mb": null
+    },
+    "baselines": {
+      "evaluations": null,
+      "wall_time_seconds": null,
+      "memory_peak_mb": null,
+      "note": "O artefato original dos baselines não registrou tempo nem pico de memória. Não foi feita nova execução apenas para preencher esse campo."
+    }
+  }
+}
