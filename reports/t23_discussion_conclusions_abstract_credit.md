@@ -74,24 +74,24 @@ The models relied primarily on RR level, dispersion, and extreme-value features.
 
 The contribution of this study is a recording-level, reproducible comparison that separates ranking performance, feature sensitivity, and threshold selection. External validation and domain review are required before the findings can support clinical or operational decisions.
 
-## 6. Provisional CRediT statement
+## 6. CRediT statement
 
-The final CRediT statement cannot be completed until the team confirms each member's individual contribution. The following role allocation is a working draft based on the task plan:
+The team confirmed the following author contributions:
 
-- **Conceptualization:** [Team member to confirm]; [Team member to confirm]
-- **Data curation:** [Team member to confirm]
-- **Formal analysis:** [Team member to confirm]
-- **Methodology:** [Team member to confirm]
-- **Software:** [Team member to confirm]
-- **Validation:** [Team member to confirm]
-- **Visualization:** [Team member to confirm]
-- **Writing — original draft:** [Team member to confirm]
-- **Writing — review and editing:** All confirmed authors
-- **Project administration:** [Team leader to confirm]
-- **Supervision:** [Instructor or supervisor to confirm, if applicable]
+- **Data curation:** Matheus Reis Ribeiro
+- **Formal analysis:** Victor Kingma
+- **Methodology:** Matheus Reis Ribeiro
+- **Software:** Ewerson dos Santos Rodrigues
+- **Validation:** Ewerson dos Santos Rodrigues
+- **Visualization:** Matheus Reis Ribeiro
+- **Writing — original draft:** Victor Kingma
+- **Writing — review and editing:** Victor Kingma
+- **Project administration:** Ewerson dos Santos Rodrigues
 
-Before submission, the team must replace the contribution placeholders, verify that every listed author satisfies the authorship criteria, and approve the final manuscript. The CRediT taxonomy should describe actual contributions rather than planned or assumed roles.
+Conceptualization, Resources, Investigation, and Supervision were not assigned in the contribution statement provided by the team and remain unclaimed until explicitly confirmed.
+
+Before submission, the team must verify that every listed author satisfies the authorship criteria and approve the final manuscript. The CRediT taxonomy should describe actual contributions rather than planned or assumed roles.
 
 ## T23 status
 
-The writing stage of T23 is **complete**. The author list and order are confirmed; individual contributions and final CRediT wording remain an administrative finalization step for the submission package.
+The writing stage of T23 is **complete**. The author list, order, and stated individual contributions are confirmed; final manuscript approval and the decision about any additional CRediT roles remain administrative steps for the submission package.

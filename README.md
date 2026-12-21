@@ -10,7 +10,7 @@ O código deste repositório é distribuído sob a licença [MIT](LICENSE). Para
 - Ewerson dos Santos Rodrigues
 - Victor Kingma
 
-A ordem de autoria foi confirmada pela equipe. As contribuições individuais CRediT ainda serão preenchidas antes da submissão.
+A ordem de autoria e as contribuições individuais CRediT informadas pela equipe foram registradas no relatório T23. A aprovação final do manuscrito e eventuais funções adicionais ainda dependem da equipe.
 
 Não inclua CPF, e-mail pessoal, telefone ou outros dados pessoais no repositório.
 
