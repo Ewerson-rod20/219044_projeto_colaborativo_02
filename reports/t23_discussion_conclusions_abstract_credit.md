@@ -78,6 +78,7 @@ The contribution of this study is a recording-level, reproducible comparison tha
 
 The team confirmed the following author contributions:
 
+- **Conceptualization:** Matheus Reis Ribeiro; Ewerson dos Santos Rodrigues
 - **Data curation:** Matheus Reis Ribeiro
 - **Formal analysis:** Victor Kingma
 - **Methodology:** Matheus Reis Ribeiro
@@ -88,7 +89,7 @@ The team confirmed the following author contributions:
 - **Writing — review and editing:** Victor Kingma
 - **Project administration:** Ewerson dos Santos Rodrigues
 
-Conceptualization, Resources, Investigation, and Supervision were not assigned in the contribution statement provided by the team and remain unclaimed until explicitly confirmed.
+Resources and Supervision were not assigned in the contribution statement provided by the team and remain unclaimed until explicitly confirmed.
 
 Before submission, the team must verify that every listed author satisfies the authorship criteria and approve the final manuscript. The CRediT taxonomy should describe actual contributions rather than planned or assumed roles.
 
