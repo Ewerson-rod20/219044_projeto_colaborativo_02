@@ -4,7 +4,7 @@
 
 A reprodução técnica básica do projeto foi validada em ambiente virtual limpo. O repositório passou pelos testes automatizados, os scripts principais respondem ao `--help`, o objeto Git LFS foi validado e o ZIP oficial foi processado integralmente para reconstruir a tabela analítica.
 
-A T25 permanece **em andamento** porque ainda faltam decisões e artefatos de arquivamento: licença do código, metadados de citação, definição completa dos integrantes e depósito de uma versão final em um serviço com DOI, como Zenodo, quando aplicável.
+A T25 permanece **em andamento** porque o projeto ainda não possui DOI próprio de arquivamento e ainda faltam confirmações administrativas da equipe, como afiliações, contribuições, versão final e decisão sobre o depósito em serviço como Zenodo. A licença do código, os metadados básicos de citação e o lockfile de dependências foram adicionados nesta atualização.
 
 ## Reprodutibilidade executada
 
@@ -66,36 +66,37 @@ A fonte externa do dataset está registrada no DOI `10.6084/m9.figshare.28000112
 
 A estrutura contém scripts para leitura, preparação, modelagem, análise estatística, interpretabilidade e refinamento de limiar. Os resultados estruturados estão em JSON e CSV, e os gráficos principais estão em PNG.
 
-O arquivo `requirements.txt` declara as bibliotecas principais, e `requirements-t16.txt` separa a dependência opcional do TabICLv2. A execução em ambiente limpo confirma que as versões disponíveis no momento da auditoria são suficientes para os testes e para a reconstrução do dataset.
+O arquivo `requirements.txt` declara as bibliotecas principais, `requirements-lock.txt` fixa as versões do ambiente limpo auditado e `requirements-t16.txt` separa a dependência opcional do TabICLv2. A execução em ambiente limpo confirma que as versões registradas são suficientes para os testes e para a reconstrução do dataset.
 
-As dependências ainda usam intervalos mínimos, como `numpy>=1.24` e `scikit-learn>=1.3`. Isso permite atualizações futuras que podem alterar resultados. Para uma entrega final, recomenda-se congelar um arquivo de versões exatas, como `requirements-lock.txt`, ou registrar um ambiente exportado.
+O arquivo `requirements.txt` continua usando intervalos mínimos para facilitar a instalação geral, o que permite atualizações futuras que podem alterar resultados. Para reprodução estrita, deve ser usado o `requirements-lock.txt` gerado no ambiente limpo da auditoria.
 
 ## Checklist FAIR
 
 | Princípio | Situação | Evidência ou pendência |
 |---|---|---|
-| Findable | Parcialmente atendido | Repositório público, DOI do dataset e relatórios publicados; falta DOI da versão final do projeto |
+| Findable | Parcialmente atendido | Repositório público, DOI do dataset, `CITATION.cff` e relatórios publicados; falta DOI da versão final do projeto |
 | Accessible | Atendido para código e dados permitidos | Código no GitHub; ZIP bruto via Git LFS; instruções de clone e `git lfs pull` |
-| Interoperable | Parcialmente atendido | CSV, JSON, Markdown e PNG; falta um arquivo formal de metadados de citação e ambiente congelado |
-| Reusable | Parcialmente atendido | README, scripts, auditoria e licença do dataset; falta licença explícita do código e registro completo de autores |
+| Interoperable | Parcialmente atendido | CSV, JSON, Markdown, PNG, `CITATION.cff` e `requirements-lock.txt`; ainda falta DOI de arquivamento |
+| Reusable | Parcialmente atendido | README, scripts, auditoria, licença MIT do código e licença do dataset; faltam confirmações administrativas e DOI de arquivamento |
 
 ## Pendências para concluir a T25
 
-1. Escolher e adicionar uma licença para o código do grupo.
-2. Criar `CITATION.cff` com nomes, afiliações, versão e referência do projeto após confirmação da equipe.
-3. Congelar versões exatas das dependências ou exportar um ambiente reproduzível.
-4. Preencher os integrantes no README e no manuscrito.
-5. Arquivar o código, os metadados e os resultados permitidos em um serviço apropriado, gerando DOI.
-6. Conferir se o pacote arquivado respeita as condições de uso e redistribuição do dataset bruto.
-7. Atualizar o README com a versão arquivada e o DOI quando o depósito for realizado.
+1. Confirmar as afiliações e contribuições dos integrantes no `CITATION.cff` e no manuscrito.
+2. Confirmar a versão final do projeto e dos resultados permitidos.
+3. Arquivar o código, os metadados e os resultados permitidos em um serviço apropriado, gerando DOI.
+4. Conferir se o pacote arquivado respeita as condições de uso e redistribuição do dataset bruto.
+5. Atualizar o README e o `CITATION.cff` com a versão arquivada e o DOI quando o depósito for realizado.
 
 ## Critério para concluir a T25
 
-A auditoria técnica está concluída, mas a T25 poderá ser marcada como **Concluída** após a inclusão da licença do código, dos metadados de citação, do ambiente congelado e do registro de arquivamento com DOI, se a equipe decidir realizar esse depósito.
+A auditoria técnica e a documentação local estão concluídas nesta etapa. A T25 poderá ser marcada como **Concluída** após a confirmação administrativa dos autores e a inclusão do registro de arquivamento com DOI, se a equipe decidir realizar esse depósito.
 
 ## Evidências relacionadas
 
 - [README do projeto](../README.md)
+- [Licença MIT do código](../LICENSE)
+- [Metadados de citação](../CITATION.cff)
+- [Dependências fixadas](../requirements-lock.txt)
 - [Auditoria do dataset](dataset_audit.md)
 - [T20 — confirmação final do SVC](t20_svc_confirmation.md)
 - [Repositório GitHub](https://github.com/Ewerson-rod20/219044_projeto_colaborativo_02)

@@ -2,6 +2,8 @@
 
 Projeto colaborativo da disciplina 219044 para comparar modelos de classificação de registros Holter agregados por estatísticas de intervalos RR. O objetivo é distinguir **NAF** (ausência de fibrilação atrial) de **PAF** (fibrilação atrial paroxística).
 
+O código deste repositório é distribuído sob a licença [MIT](LICENSE). Para citar o software, consulte [`CITATION.cff`](CITATION.cff). A licença do dataset é independente e está documentada na seção Dataset.
+
 ## Integrantes
 
 - Grupo 02 — preencher com os nomes dos integrantes antes da entrega.
@@ -59,6 +61,14 @@ source .venv/bin/activate       # Linux/macOS
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
+
+Para reproduzir o ambiente auditado com versões fixas, use:
+
+```bash
+python -m pip install -r requirements-lock.txt
+```
+
+O arquivo `requirements-lock.txt` registra as versões usadas no ambiente limpo da auditoria T25. O pacote opcional do TabICLv2 permanece separado em `requirements-t16.txt`.
 
 ## Execução principal
 
@@ -121,6 +131,14 @@ pytest -q
 
 Os testes verificam a leitura/validação do CSV e o cálculo das métricas principais.
 
+Em uma instalação limpa, a auditoria T25 também executou os comandos `--help` dos scripts principais e reconstruiu a tabela derivada a partir do ZIP bruto fora do repositório. O resultado esperado dos testes é `2 passed`.
+
 ## Reprodutibilidade e limitações
 
 A unidade analítica é a gravação Holter, e não cada batimento, reduzindo o risco de vazamento entre treino e teste. Ainda assim, o dataset é desbalanceado, possui dependência temporal e pode conter ruído. Os resultados são experimentais e não constituem diagnóstico médico.
+
+### Dados, redistribuição e arquivamento
+
+O código, os relatórios e os metadados do projeto são separados do dataset bruto. O arquivo bruto permanece sob as condições de uso indicadas pela fonte oficial Figshare e é mantido no GitHub por Git LFS para reprodução acadêmica. Antes de arquivar uma versão em serviço com DOI, verifique se a redistribuição do arquivo bruto é permitida e, se necessário, arquive apenas código, metadados e resultados não sensíveis.
+
+O projeto ainda não possui DOI próprio de arquivamento. Quando a equipe decidir realizar esse depósito, o DOI e a versão arquivada deverão ser acrescentados ao README e ao `CITATION.cff`.

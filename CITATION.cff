@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the repository and the underlying dataset."
+title: "219044 — Fluxo de classificação de fibrilação atrial a partir de estatísticas de intervalos RR"
+type: software
+version: "0.1.0"
+date-released: 2026-12-21
+repository-code: "https://github.com/Ewerson-rod20/219044_projeto_colaborativo_02"
+license: MIT
+url: "https://github.com/Ewerson-rod20/219044_projeto_colaborativo_02"
+authors:
+  - family-names: Rodrigues
+    given-names: Ewerson dos Santos
+  - family-names: Reis
+    given-names: Matheus
+  - family-names: Kingma
+    given-names: Victor
+keywords:
+  - atrial fibrillation
+  - Holter monitoring
+  - RR intervals
+  - machine learning
+  - tabular foundation models
+references:
+  - authors:
+      - family-names: Lin
+        given-names: Fan
+      - family-names: Yang
+        given-names: Xiaoyun
+      - family-names: Zhang
+        given-names: Peng
+    title: "10,000 RR Interval Data (9500NAF & 500PAF) from 24 h Holter recordings used for atrial fibrillation detection"
+    type: dataset
+    doi: 10.6084/m9.figshare.28000112.v2
