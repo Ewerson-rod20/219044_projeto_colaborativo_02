@@ -6,7 +6,11 @@ O código deste repositório é distribuído sob a licença [MIT](LICENSE). Para
 
 ## Integrantes
 
-- Grupo 02 — preencher com os nomes dos integrantes antes da entrega.
+- Matheus Reis Ribeiro
+- Ewerson dos Santos Rodrigues
+- Victor Kingma
+
+A ordem de autoria foi confirmada pela equipe. As contribuições individuais CRediT ainda serão preenchidas antes da submissão.
 
 Não inclua CPF, e-mail pessoal, telefone ou outros dados pessoais no repositório.
 

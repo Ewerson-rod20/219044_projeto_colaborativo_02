@@ -8,10 +8,10 @@ repository-code: "https://github.com/Ewerson-rod20/219044_projeto_colaborativo_0
 license: MIT
 url: "https://github.com/Ewerson-rod20/219044_projeto_colaborativo_02"
 authors:
-  - family-names: Rodrigues
-    given-names: Ewerson dos Santos
   - family-names: Reis
     given-names: Matheus
+  - family-names: Rodrigues
+    given-names: Ewerson dos Santos
   - family-names: Kingma
     given-names: Victor
 keywords:

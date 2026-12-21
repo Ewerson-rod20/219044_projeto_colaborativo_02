@@ -1,6 +1,6 @@
 # T23 — Discussion, conclusions, abstract, and CRediT draft
 
-This document completes the draft of the manuscript's discussion, conclusions, abstract, keywords, and contribution statement. The CRediT roles remain provisional until the team confirms the names and individual contributions.
+This document completes the draft of the manuscript's discussion, conclusions, abstract, keywords, and contribution statement. The author list and order are confirmed as Matheus Reis Ribeiro, Ewerson dos Santos Rodrigues, and Victor Kingma; the individual CRediT roles remain pending team confirmation.
 
 ## Provisional title
 
@@ -76,7 +76,7 @@ The contribution of this study is a recording-level, reproducible comparison tha
 
 ## 6. Provisional CRediT statement
 
-The final CRediT statement cannot be completed until the team confirms each member's name and contribution. The following role allocation is a working draft based on the task plan:
+The final CRediT statement cannot be completed until the team confirms each member's individual contribution. The following role allocation is a working draft based on the task plan:
 
 - **Conceptualization:** [Team member to confirm]; [Team member to confirm]
 - **Data curation:** [Team member to confirm]
@@ -90,8 +90,8 @@ The final CRediT statement cannot be completed until the team confirms each memb
 - **Project administration:** [Team leader to confirm]
 - **Supervision:** [Instructor or supervisor to confirm, if applicable]
 
-Before submission, the team must replace the placeholders, verify that every listed author satisfies the authorship criteria, confirm the author order, and approve the final manuscript. The CRediT taxonomy should describe actual contributions rather than planned or assumed roles.
+Before submission, the team must replace the contribution placeholders, verify that every listed author satisfies the authorship criteria, and approve the final manuscript. The CRediT taxonomy should describe actual contributions rather than planned or assumed roles.
 
 ## T23 status
 
-The writing stage of T23 is **complete**. Confirmation of the author list, individual contributions, author order, and final CRediT wording remains an administrative finalization step for the submission package.
+The writing stage of T23 is **complete**. The author list and order are confirmed; individual contributions and final CRediT wording remain an administrative finalization step for the submission package.
