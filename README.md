@@ -98,6 +98,16 @@ O `run_models.py` executa Regressão Logística, KNN, SVC e Random Forest com ho
 
 O `analyze_results.py` gera o relatório em `reports/model_performance_report.md`, gráficos em `reports/figures/` e tabelas estatísticas em `reports/`.
 
+## T15 — baselines tabulares completos
+
+A T15 amplia os quatro baselines clássicos com HistGradientBoosting e MLP, além de busca interna de hiperparâmetros para todos os modelos disponíveis. A seleção usa `GridSearchCV` com `StratifiedKFold(n_splits=3)` dentro de cada fold da avaliação externa, que usa `StratifiedKFold(n_splits=5)`. O holdout estratificado de 20% permanece separado até o ajuste final de cada repetição. A métrica de seleção é `average_precision`, apropriada ao desbalanceamento 95/5, e o protocolo é repetido com as sementes `101, 202, 303, 404, 505`.
+
+```bash
+python run_t15_baselines.py --data data/data.csv
+```
+
+A execução auditada produziu `results/t15_baseline_results.json`, `results/t15_baseline_metrics.csv` e [`reports/t15_baselines.md`](reports/t15_baselines.md). Foram executados Regressão Logística, KNN, SVC, Random Forest, HistGradientBoosting e MLP. CatBoost, LightGBM e XGBoost foram verificados, mas não estavam instalados e não foram adicionados automaticamente. O relatório registra métricas de balanced accuracy, precision, recall, F1, ROC-AUC e average precision, além de tempo de ajuste e variação aproximada de RSS.
+
 ## T16 — modelo fundacional tabular
 
 A etapa T16 foi executada com o **TabICLv2**, um modelo fundacional tabular aberto e compatível com scikit-learn. O TabPFN foi testado, mas o download local do checkpoint exigiu aceite de licença e retornou erro 403 no fluxo da Prior Labs. O TabICLv2 foi adotado como alternativa prevista no plano, sem alterar os dados ou o protocolo de validação.
